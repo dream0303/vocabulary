@@ -33,3 +33,21 @@
  .terrain-runway--lower .explorer{animation-duration:28s;animation-delay:-11s}
 }
 @media(prefers-reduced-motion:reduce){.terrain-runway .explorer-path,.terrain-runway .explorer,.terrain-runway .explorer-leg{animation:none!important}}
+/* 左側選單階層及測驗內的單字集選擇。 */
+.navlist .nav-group{display:block;margin:4px 0}
+.nav-group-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:10px 12px;background:#345843;border:1px solid #62866a;color:#f4f3df;text-align:left;font-size:13px;font-weight:800;cursor:pointer}
+.nav-group-toggle:hover{background:#456c51}
+.nav-group-toggle:focus-visible{outline:3px solid #ffdf88;outline-offset:2px}
+.nav-chevron{transition:transform .18s ease}
+.nav-group-toggle[aria-expanded="false"] .nav-chevron{transform:rotate(-90deg)}
+.nav-children{margin:4px 0 7px 14px;padding-left:8px;border-left:2px solid #83a180}
+.nav-children[hidden]{display:none!important}
+.shell .sidebar .nav-children .navitem{width:100%;padding-left:12px;color:#f0f4e7}
+.shell .sidebar .nav-children .navitem:hover,.shell .sidebar .nav-children .navitem.active{background:#6f986e;color:#fff}
+.quiz-bundle-picker{max-width:480px;margin:0 auto 18px;text-align:left}
+.quiz-bundle-picker label{display:block;margin-bottom:8px;font-size:13px;font-weight:800;color:#345844}
+.quiz-bundle-picker select{width:100%;min-height:44px}
+.quiz-picker-note{margin:8px 0 0;color:#69512e;font-size:12px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.nav-chevron{transition:none!important}}
+/* 單字集的開始／繼續學習按鈕避免文字陰影造成疊影。 */
+.bundle-card .cardfoot .btn{ text-shadow:none; }

@@ -1,5 +1,11 @@
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=Number(b.dataset.id);e.preventDefault();if(busy)return;
- if(a==='switch-auth'){state.authMode=state.authMode==='login'?'signup':'login';state.toast='';render();}
+ if(a==='toggle-nav-group'){
+  const group=b.dataset.group;if(!Object.hasOwn(state.menuGroups,group))return;
+  const expanded=!state.menuGroups[group];state.menuGroups[group]=expanded;
+  b.setAttribute('aria-expanded',String(expanded));
+  const panel=document.getElementById(b.getAttribute('aria-controls'));if(panel)panel.hidden=!expanded;
+ }
+ else if(a==='switch-auth'){state.authMode=state.authMode==='login'?'signup':'login';state.toast='';render();}
  else if(a==='toggle-menu')setMenuOpen(!document.querySelector('.shell').classList.contains('menu-open'));
  else if(a==='close-menu')setMenuOpen(false);
  else if(a==='flip-card'){if(!b.classList.contains('swipe-card')||b.dataset.suppressClick!=='1')toggleFlip();}
@@ -24,3 +30,12 @@ const originalResult=result;
 result=function(){const r=state.quizResult;const feedback=Array.isArray(r.results)?r.results.map((x,i)=>`<div class="listitem"><div class="listinfo"><strong>第 ${i+1} 題</strong><small>你的答案：${esc(x.answer??'未作答')}　正確答案：${esc(x.correct_answer??'未提供')}</small></div></div>`).join(''):'';return originalResult()+(feedback?`<div class="card"><h2>作答結果</h2>${feedback}</div>`:'');};
 render();try{token=localStorage.getItem(TOKEN_KEY)||'';}catch{};if(token)run(async()=>{try{await hydrate();}catch(e){clearSession();throw e;}});
 
+
+// 切換測驗主題只變更現有狀態；進行中先確認，避免答案意外遺失。
+document.addEventListener('change',e=>{
+ const select=e.target;if(select.id!=='quiz-bundle-select'||busy||state.view!=='quiz')return;
+ const id=Number(select.value);if(!bundles.some(b=>b.id===id)||id===state.bundle)return;
+ if(state.quiz&&!window.confirm('切換單字集會結束目前測驗，尚未提交的答案不會儲存。確定要切換嗎？')){select.value=String(state.bundle);return;}
+ state.bundle=id;state.quiz=null;state.quizResult=null;state.toast='';render();
+ const next=document.getElementById('quiz-bundle-select');if(next)next.focus();
+});

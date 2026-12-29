@@ -3,7 +3,7 @@
 /* 共用資料與狀態；內容來自既有後端。 */
 const bundles = [], words = [];
 const state = {
- loggedIn:false,authMode:'login',user:{username:'',email:'',english_level:null,is_vip:false},view:'home',bundle:null,studyIndex:0,progress:{},bookmarks:new Set(),reviews:[],reviewFilter:'due',reviewSelected:null,quizHistory:[],quiz:null,quizResult:null,toast:'',studyFlipped:false,reviewFlipped:false,dashboard:null,reviewSummary:null
+ loggedIn:false,authMode:'login',menuGroups:{learning:true,personal:true},user:{username:'',email:'',english_level:null,is_vip:false},view:'home',bundle:null,studyIndex:0,progress:{},bookmarks:new Set(),reviews:[],reviewFilter:'due',reviewSelected:null,quizHistory:[],quiz:null,quizResult:null,toast:'',studyFlipped:false,reviewFlipped:false,dashboard:null,reviewSummary:null
 };
 const reviewLabels=['尚未複習','不熟悉','初步記憶','逐漸熟悉','熟悉','已熟記'];
 function reviewEntries(){return state.reviews.filter(r=>words.some(w=>w.id===r.id));}
